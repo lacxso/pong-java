@@ -2,8 +2,18 @@ import javax.swing.JPanel;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import javax.swing.Timer;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-public class GamePanel extends JPanel implements KeyListener {
+public class GamePanel extends JPanel implements KeyListener, ActionListener {
+
+    Timer timer;
+
+    boolean wPressed = false;
+    boolean sPressed = false;
+    boolean upPressed = false;
+    boolean downPressed = false;
 
     int paddleX = 50;
     int paddleY = 250;
@@ -22,6 +32,8 @@ public class GamePanel extends JPanel implements KeyListener {
         this.setBackground(Color.black);
         this.setFocusable(true);
         this.addKeyListener(this);
+        timer = new Timer(16, this);
+        timer.start();
     }
 
     @Override
@@ -36,22 +48,56 @@ public class GamePanel extends JPanel implements KeyListener {
     @Override
     public void keyPressed(KeyEvent e) {
         int tecla = e.getKeyCode();
+
         if (tecla == KeyEvent.VK_W) {
-            paddleY = paddleY - 10;
-        } else if (tecla == KeyEvent.VK_S) {
-            paddleY = paddleY + 10;
-        } else if (tecla == KeyEvent.VK_DOWN) {
-            paddle2Y = paddle2Y + 10;
-        } else if (tecla == KeyEvent.VK_UP) {
-            paddle2Y = paddle2Y - 10;
+            wPressed = true;
         }
-        repaint();
+        if (tecla == KeyEvent.VK_S) {
+            sPressed = true;
+        }
+        if (tecla == KeyEvent.VK_DOWN) {
+            downPressed = true;
+        }
+        if (tecla == KeyEvent.VK_UP) {
+            upPressed = true;
+        }
     }
 
     @Override
-    public void keyReleased(KeyEvent e) { }
+    public void keyReleased(KeyEvent e) {
+        int tecla = e.getKeyCode();
+
+        if (tecla == KeyEvent.VK_W) {
+            wPressed = false;
+        }
+        if (tecla == KeyEvent.VK_S) {
+            sPressed = false;
+        }
+        if (tecla == KeyEvent.VK_DOWN) {
+            downPressed = false;
+        }
+        if (tecla == KeyEvent.VK_UP) {
+            upPressed = false;
+        }
+    }
 
     @Override
     public void keyTyped(KeyEvent e) { }
 
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (wPressed){
+            paddleY = paddleY - 5;
+        }
+        if (sPressed){
+            paddleY = paddleY + 5;
+        }
+        if (upPressed){
+            paddle2Y = paddle2Y - 5;
+        }
+        if (downPressed){
+            paddle2Y = paddle2Y + 5;
+        }
+        repaint();
+    }
 }
