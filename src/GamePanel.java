@@ -9,6 +9,8 @@ import java.awt.event.ActionListener;
 public class GamePanel extends JPanel implements KeyListener, ActionListener {
 
     Timer timer;
+    int ballSpeedX = 4;
+    int ballSpeedY = 4;
 
     boolean wPressed = false;
     boolean sPressed = false;
@@ -86,6 +88,14 @@ public class GamePanel extends JPanel implements KeyListener, ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        ballX = ballX + ballSpeedX;
+        ballY = ballY + ballSpeedY;
+        if (ballY < 0 || ballY > (600-ballSize)){
+            ballSpeedY = ballSpeedY*-1;
+        }
+        if (ballX < 0 || ballX > (800-ballSize)){
+            ballSpeedX = ballSpeedX*-1;
+        }
         if (wPressed){
             paddleY = paddleY - 5;
         }
