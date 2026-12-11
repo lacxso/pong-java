@@ -98,6 +98,17 @@ public class GamePanel extends JPanel implements KeyListener, ActionListener {
         if (downPressed){
             paddle2Y = paddle2Y + 5;
         }
+
+        if (paddleY < 0){
+            paddleY = 0;
+        } else if (paddleY > (600-paddleHeight)){
+            paddleY = (600-paddleHeight);
+        }
+        if (paddle2Y < 0){
+            paddle2Y = 0;
+        } else if (paddle2Y > (600-paddleHeight)){
+            paddle2Y = (600-paddleHeight);
+        }
         repaint();
     }
 }
