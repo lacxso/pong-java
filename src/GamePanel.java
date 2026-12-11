@@ -12,6 +12,9 @@ public class GamePanel extends JPanel implements KeyListener, ActionListener {
     int ballSpeedX = 4;
     int ballSpeedY = 4;
 
+    int score1 = 0;
+    int score2 = 0;
+
     boolean wPressed = false;
     boolean sPressed = false;
     boolean upPressed = false;
@@ -45,6 +48,9 @@ public class GamePanel extends JPanel implements KeyListener, ActionListener {
         g.fillRect(paddleX,paddleY,paddleWidth,paddleHeight);
         g.fillRect(paddle2X,paddle2Y,paddleWidth,paddleHeight);
         g.fillOval(ballX,ballY,ballSize,ballSize);
+        g.setFont(new Font("Arial", Font.BOLD, 40));
+        g.drawString(score1 + "", 300, 60);
+        g.drawString(score2 + "", 480, 60);
     }
 
     @Override
@@ -93,7 +99,22 @@ public class GamePanel extends JPanel implements KeyListener, ActionListener {
         if (ballY < 0 || ballY > (600-ballSize)){
             ballSpeedY = ballSpeedY*-1;
         }
-        if (ballX < 0 || ballX > (800-ballSize)){
+        if (ballX < 0){
+            score2 = score2 + 1;
+            ballX = 390;
+            ballY = 290;
+            ballSpeedX = ballSpeedX*-1;
+        }
+        if (ballX > 800 - ballSize){
+            score1 = score1 + 1;
+            ballX = 390;
+            ballY = 290;
+            ballSpeedX = ballSpeedX*-1;
+        }
+        if (ballX <= paddleX + paddleWidth && ballX >= paddleX && ballY + ballSize >= paddleY && ballY <= paddleY + paddleHeight && ballSpeedX < 0){
+            ballSpeedX = ballSpeedX*-1;
+        }
+        if (ballX + ballSize >= paddle2X && ballX + ballSize <= paddle2X + paddleWidth && ballY + ballSize >= paddle2Y && ballY <= paddle2Y + paddleHeight && ballSpeedX > 0){
             ballSpeedX = ballSpeedX*-1;
         }
         if (wPressed){
